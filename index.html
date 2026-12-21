@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-border accountancy website</title>
+<meta name="claude:search" content="A complete website for an accountancy practice that serves clients in India, the United Kingdom, the UAE, Australia, the USA and Canada. Visitors switch between country tabs to see local tax, VAT and GST, payroll and company services, read how onboarding works, browse FAQs and send an enquiry. It looks like a crisp financial newspaper page with live world clocks for New Delhi, London, Dubai, Sydney, New York and Toronto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--soft:light-dark(#4a5560,#a9b7bf);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb8d4);--panel:light-dark(#e3ecf0,#18262e);
+--rule:light-dark(#c9d5db,#2b3c46);--deep:light-dark(#163848,#0a1216);--onDeep:#f2f6f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--slate)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 20px;border-radius:4px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px "Source Serif 4",serif}
+.logo i{width:14px;height:34px;background:var(--red);display:block}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav a{color:var(--ink);text-decoration:none;padding:10px 10px;font-weight:500;font-size:15px}
+nav a:hover{color:var(--red)}
+@media(max-width:760px){nav a.opt{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.flags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0;padding:0;list-style:none}
+.flags li{background:var(--panel);padding:6px 12px;border-radius:99px;font-size:14px;font-weight:500}
+.desk{background:var(--deep);color:var(--onDeep);border-radius:6px;padding:clamp(18px,3vw,32px);position:relative;overflow:hidden}
+.desk h3{color:var(--onDeep);font-size:18px;margin-bottom:16px}
+.clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.clk{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border-radius:6px;padding:14px;border-top:3px solid var(--c)}
+.clk svg{width:76px;height:76px;flex:none}
+.clk b{display:block;font:600 19px "Source Serif 4",serif}
+.clk span{font-size:14px;opacity:.85;display:block}
+.clk em{font-style:normal;font-size:13px;opacity:.75}
+@media(max-width:460px){.clocks{grid-template-columns:minmax(0,1fr)}}
+.ledger{margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;font-size:14px;display:grid;gap:6px}
+.ledger div{display:flex;justify-content:space-between;gap:12px}
+.ledger s{text-decoration:none;opacity:.7}
+
+/* regions */
+.panelband{background:var(--panel)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0;border-bottom:2px solid var(--ink)}
+.tabs button{background:transparent;color:var(--ink);border:0;border-radius:4px 4px 0 0;padding:12px 18px;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.region{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,48px);padding-top:28px}
+@media(max-width:860px){.region{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;gap:10px;margin:16px 0 0}
+.facts div{background:var(--bg);padding:12px 14px;border-radius:4px}
+.facts b{display:block;font:700 24px "Source Serif 4",serif;color:var(--red)}
+.facts span{font-size:14px;color:var(--soft)}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0;border-top:1px solid var(--rule)}
+.svc article{padding:18px 18px 18px 0;border-bottom:1px solid var(--rule)}
+.svc h3{font-size:18px;margin-bottom:6px}
+.svc p{font-size:15px;color:var(--soft);margin:0}
+
+/* core */
+.core{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;margin-top:24px}
+.core article{border-top:3px solid var(--ink);padding-top:14px}
+.core h3::before{content:"";display:inline-block;width:10px;height:10px;background:var(--red);margin-right:10px;vertical-align:middle}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{list-style:none;padding:0 20px 20px 0;position:relative}
+.steps li::before{counter-increment:s;content:"Step " counter(s);display:block;font-weight:600;color:var(--onDeep);background:var(--slate);padding:6px 12px;margin-bottom:12px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.steps{padding:0}
+
+/* deadlines */
+.dl{display:grid;gap:10px;margin-top:24px}
+.dl .row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.bar{background:var(--panel);height:34px;border-radius:3px;position:relative}
+.bar i{position:absolute;top:0;bottom:0;width:6px;background:var(--red);border-radius:2px}
+.bar i::after{content:attr(data-t);position:absolute;left:12px;top:6px;white-space:nowrap;font-style:normal;font-size:13px;color:var(--ink);font-weight:500}
+.bar i.r::after{left:auto;right:12px}
+.months{display:grid;grid-template-columns:120px repeat(12,minmax(0,1fr));gap:0 0;font-size:13px;color:var(--soft);margin-left:0}
+.months span:first-child{grid-column:1}
+@media(max-width:560px){.dl .row,.months{grid-template-columns:76px minmax(0,1fr)}.months span:not(:first-child){display:none}.dl .row b{font-size:14px}}
+
+/* why + faq */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.why{padding:0;margin:0;list-style:none}
+.why li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.why b{display:block}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:16px 0;font-weight:600;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft)}
+
+/* contact */
+.contact{background:var(--deep);color:var(--onDeep)}
+.contact h2{color:var(--onDeep)}
+.contact .lead,.contact .note{color:#b9cad3}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border-radius:4px;border:1px solid #4d6876;background:#0f2530;color:#f2f6f8;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+#sent a{color:#fff;font-weight:600}
+#sent{display:none;background:#1f4d36;border-radius:4px;padding:14px;grid-column:1/-1}
+.offices{display:grid;gap:14px;align-content:start}
+.offices div{border-left:3px solid var(--c);padding:4px 0 4px 14px}
+.offices a{color:#cfe6f2}
+.offices b{display:block;font:600 18px "Source Serif 4",serif}
+
+footer{background:var(--bg);border-top:6px solid var(--red)}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
+footer h3{font-size:17px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{color:var(--ink);text-decoration:none}
+footer a:hover{color:var(--red)}
+#gate{position:fixed;inset:0;z-index:50;background:rgba(10,18,22,.82);display:grid;place-items:center;padding:16px}#gate>div{background:var(--bg);color:var(--ink);max-width:560px;padding:28px;border-radius:6px;border-top:6px solid var(--red)}#gate.off{display:none}
+.sample{background:#fff4c2;color:#3d3300;font-size:13px;text-align:center;padding:6px 16px}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div><h2 id="gt">Disclaimer</h2><p>The rules of the Institute of Chartered Accountants of India do not permit members to solicit work or advertise. By clicking "I agree" you confirm that you are visiting this website of your own accord to learn about Kamal Batra &amp; Associates, and that there has been no solicitation or advertisement by the firm or its members.</p><p>Information here is general and is not professional advice. The firm is not liable for any action taken on the basis of it.</p><button id="agree">I agree</button></div></div>
+<header><div class="wrap">
+  <a class="logo" href="#top">Kamal Batra &amp; Associates</a>
+  <nav>
+    <a href="#regions">Countries</a>
+    <a class="opt" href="#services">Services</a>
+    <a class="opt" href="#process">How we work</a>
+    <a class="opt" href="#faq">FAQs</a>
+    <a class="btn" href="#contact">Book a call</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>One accountant for your books in India, the UK, the UAE, Australia, the USA and Canada</h1>
+    <p class="lead">Bookkeeping, tax returns, VAT and GST, payroll and company compliance for businesses and individuals who earn, trade or live across borders. One team, one point of contact, with deadlines tracked in every country.</p>
+    <div class="cta"><a class="btn" href="#contact">Contact us</a><a class="btn ghost" href="#regions">See services by country</a></div>
+    <ul class="flags"><li>India</li><li>United Kingdom</li><li>UAE (Dubai)</li><li>Australia</li><li>USA</li><li>Canada</li></ul>
+  </div>
+  <div class="desk" aria-label="Live office clocks">
+    <h3>Working across your time zones</h3>
+    <div class="clocks" id="clocks"></div>
+    <div class="ledger">
+      <div><s>Shared cloud ledgers</s><span>Xero, QuickBooks, Zoho Books, Tally, MYOB</span></div>
+      <div><s>Reporting</s><span>Monthly in your local currency</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band panelband" id="regions"><div class="wrap">
+  <h2>Local expertise in each country you operate in</h2>
+  <p class="lead">Pick a country to see what we handle there.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="region"></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>Services every client gets, whichever country you're in</h2>
+  <div class="core" id="core"></div>
+</div></section>
+
+<section class="band panelband" id="process"><div class="wrap">
+  <h2>From first call to filed return in four steps</h2>
+  <ol class="steps">
+    <li><h3>First discussion</h3><p>A short call to understand your business, where you earn and what's due.</p></li>
+    <li><h3>Engagement letter</h3><p>A written scope of work for each country, agreed before we start.</p></li>
+    <li><h3>Onboarding</h3><p>We take over from your previous accountant, connect your bank feeds and set up your cloud software.</p></li>
+    <li><h3>Monthly cycle</h3><p>Books closed each month, returns prepared ahead of deadlines and sent to you to approve before filing.</p></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The main annual deadlines we track for you</h2>
+  <p class="lead">Typical due dates for standard individual returns. Company and VAT/GST dates depend on your year end and filing cycle, and governments sometimes extend them.</p>
+  <div class="months"><span></span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+  <div class="dl" id="dl"></div>
+</div></section>
+
+<section class="band panelband"><div class="wrap">
+  <div id="faq">
+    <h2>Frequently asked questions</h2>
+    <div id="faqs"></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap two">
+  <div>
+    <h2>Talk to an accountant</h2>
+    <p class="lead">Tell us where you operate and what you need. We reply within one working day.</p>
+    <form id="f" novalidate>
+      <label>Full name<input id="name" name="name" autocomplete="name" required></label>
+      <label>Company (optional)<input id="org" name="org" autocomplete="organization"></label>
+      <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label>Phone / WhatsApp<input id="phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label>Country you need help in<select id="country" name="country"><option>India</option><option>United Kingdom</option><option>UAE (Dubai)</option><option>Australia</option><option>USA</option><option>Canada</option><option>More than one</option></select></label>
+      <label>Service<select id="service" name="service"><option>Bookkeeping and accounts</option><option>Tax returns</option><option>VAT / GST</option><option>Payroll</option><option>Company formation</option><option>Not sure yet</option></select></label>
+      <label class="full">How can we help?<textarea id="msg" name="msg"></textarea></label>
+      <label class="full chk"><input type="checkbox" id="ok" name="ok" required>I agree to be contacted about my enquiry.</label>
+      <div class="full"><button type="submit">Send on WhatsApp</button></div>
+      <div id="sent" role="status">Your message is ready. <a id="wa" href="https://wa.me/919815626653" target="_blank" rel="noopener">Open WhatsApp to send it</a>, or email <a href="mailto:ca.services2005@gmail.com">ca.services2005@gmail.com</a>.</div>
+    </form>
+  </div>
+  <div class="offices">
+    <h2>Head office</h2>
+    <div style="--c:#ff9933"><b>Kamal Batra &amp; Associates</b>#3355, Top Floor, Sector 37D<br>India</div>
+    <div style="--c:#7fb8d4"><b>Phone and WhatsApp</b><a href="tel:+919815626653">+91 98156 26653</a><br><a href="tel:+919779441096">+91 97794 41096</a></div>
+    <div style="--c:#ff5a4e"><b>Email</b><a href="mailto:ca.services2005@gmail.com">ca.services2005@gmail.com</a><br><a href="mailto:kamalbatra244@gmail.com">kamalbatra244@gmail.com</a></div>
+    <div style="--c:#ffd24d"><b>Branches</b>Two further branch offices in India</div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="#top">Kamal Batra &amp; Associates</a><p class="note" style="margin-top:12px">Accountants for businesses and individuals in India, the UK, the UAE, Australia, the USA and Canada. Chartered Accountants, India.</p></div>
+    <div><h3>Countries</h3><ul><li><a href="#india">India</a></li><li><a href="#uk">United Kingdom</a></li><li><a href="#uae">UAE</a></li><li><a href="#australia">Australia</a></li><li><a href="#usa">USA</a></li><li><a href="#canada">Canada</a></li></ul></div>
+    <div><h3>Services</h3><ul><li><a href="#services">Bookkeeping</a></li><li><a href="#services">Tax returns</a></li><li><a href="#services">VAT and GST</a></li><li><a href="#services">Payroll</a></li></ul></div>
+    <div><h3>Firm</h3><ul><li><a href="#process">How we work</a></li><li><a href="#faq">FAQs</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  </div>
+  <p class="note" style="margin-top:28px">© 2026 Kamal Batra &amp; Associates. Information on this site is general and not advice for your situation.</p>
+</div></footer>
+
+<script>
+{
+const R={
+india:{name:'India',tz:'Asia/Kolkata',city:'New Delhi',c:'#ff9933',
+ intro:'For Indian companies, LLPs, proprietors and NRIs with income in India. We work with GST, Income Tax and MCA portals on your behalf.',
+ facts:[['18%','standard GST rate on most services'],['31 Jul','usual ITR due date for non-audit individuals'],['Apr–Mar','Indian financial year']],
+ svc:[['GST registration and returns','GSTR-1, GSTR-3B and annual GSTR-9, with input tax credit reconciliation.'],['Income tax returns','ITR filing for individuals, firms and companies, including advance tax planning.'],['TDS compliance','Deduction, deposit and quarterly TDS returns, plus Form 16 and 16A.'],['Company and LLP incorporation','Private limited, LLP and OPC setup with PAN, TAN and bank account.'],['ROC / MCA filings','Annual returns, financial statements and event-based filings.'],['NRI taxation','Residency status, DTAA relief, rental and capital gains in India.']]},
+uk:{name:'United Kingdom',tz:'Europe/London',city:'London',c:'#2e6f8e',
+ intro:'For UK limited companies, sole traders, landlords and individuals. We act as your agent with HMRC and Companies House.',
+ facts:[['31 Jan','Self Assessment online deadline'],['20%','standard VAT rate'],['6 Apr','start of the UK tax year']],
+ svc:[['Annual accounts','Statutory accounts prepared and filed with Companies House.'],['Corporation Tax','CT600 returns, tax computations and R&D relief claims.'],['Self Assessment','Personal tax returns for directors, landlords and the self-employed.'],['VAT and Making Tax Digital','Registration, quarterly returns and MTD-compatible software.'],['Payroll and pensions','RTI submissions, payslips and auto-enrolment.'],['Company secretarial','Confirmation statements, director and PSC changes.']]},
+uae:{name:'UAE',tz:'Asia/Dubai',city:'Dubai',c:'#e3120b',
+ intro:'For mainland and free zone companies in Dubai and across the Emirates, including founders setting up from India or the UK.',
+ facts:[['9%','Corporate Tax on taxable profit above AED 375,000'],['5%','standard VAT rate'],['9 months','after year end to file the Corporate Tax return']],
+ svc:[['Corporate Tax','Registration, tax computation and annual returns with the FTA.'],['VAT','Registration, return filing and VAT health checks.'],['Bookkeeping to IFRS','Books kept to IFRS, ready for audit and bank requirements.'],['Company setup','Mainland and free zone formation, licensing and bank account support.'],['Audit support','Preparing your books and schedules for statutory auditors.'],['Payroll and WPS','Monthly payroll processed through the Wage Protection System.']]},
+australia:{name:'Australia',tz:'Australia/Sydney',city:'Sydney',c:'#d4a017',
+ intro:'For Australian companies, sole traders and individuals. We lodge with the ATO and ASIC as your registered agent partner.',
+ facts:[['10%','GST rate'],['31 Oct','self-lodgement deadline for individual returns'],['1 Jul','start of the Australian financial year']],
+ svc:[['BAS and GST','Quarterly or monthly Business Activity Statements lodged on time.'],['Tax returns','Individual, company and trust returns.'],['Payroll and super','Single Touch Payroll reporting and superannuation guarantee.'],['Company registration','ABN, TFN, GST registration and ASIC company setup.'],['Bookkeeping','Xero and MYOB bookkeeping with monthly reconciliations.'],['Expat and non-resident tax','Residency tests and foreign income for people moving to or from Australia.']]},
+usa:{name:'USA',tz:'America/New_York',city:'New York',c:'#3c5aa6',
+ intro:'For US LLCs and corporations, Indian founders with US entities, and NRIs and US persons with income in both countries.',
+ facts:[['15 Apr','usual due date for individual Form 1040'],['21%','federal corporate income tax rate'],['Jan–Dec','US tax year for individuals']],
+ svc:[['Individual tax returns','Federal Form 1040 and state returns, including non-resident 1040-NR.'],['Business tax returns','Form 1120, 1120-S and 1065 for corporations, S corps and partnerships.'],['Entity formation','LLC and C corporation setup, EIN and registered agent coordination.'],['FBAR and FATCA','Foreign bank account and asset reporting for US persons with accounts in India.'],['Sales tax','State sales tax registration and returns where you have nexus.'],['Payroll','Payroll processing, Form 941 and year-end W-2 and 1099 forms.']]},
+canada:{name:'Canada',tz:'America/Toronto',city:'Toronto',c:'#d52b1e',
+ intro:'For Canadian corporations, the self-employed, newcomers and non-residents with Canadian income.',
+ facts:[['30 Apr','usual T1 personal return deadline'],['5%','federal GST, with HST of up to 15% in some provinces'],['6 months','after year end to file the T2 corporate return']],
+ svc:[['Personal tax returns','T1 returns, including newcomers and departure years.'],['Corporate tax returns','T2 returns and year-end financial statements.'],['GST/HST','Registration and filing of GST/HST returns.'],['Payroll','Source deductions for CPP and EI, and year-end T4 slips.'],['Incorporation','Federal and provincial incorporation, business number and CRA accounts.'],['Non-resident tax','Rental income under section 216, NR4 and residency questions.']]}
+};
+const keys=Object.keys(R);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* clocks */
+const clocks=document.getElementById('clocks');
+clocks.innerHTML=keys.map(k=>`<div class="clk" style="--c:${R[k].c}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#f2f6f8"/><circle cx="40" cy="40" r="37" fill="none" stroke="${R[k].c}" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<line x1="40" y1="7" x2="40" y2="${i%3?11:14}" stroke="#163848" stroke-width="2" transform="rotate(${i*30} 40 40)"/>`).join('')}<line id="h-${k}" x1="40" y1="40" x2="40" y2="22" stroke="#163848" stroke-width="4" stroke-linecap="round"/><line id="m-${k}" x1="40" y1="40" x2="40" y2="13" stroke="#163848" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="40" r="3" fill="${R[k].c}"/></svg><div><b>${R[k].city}</b><span>${R[k].name}</span><em id="t-${k}"></em></div></div>`).join('');
+const tick=()=>{const now=new Date();for(const k of keys){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:R[k].tz,hour:'numeric',minute:'numeric',hourCycle:'h23',weekday:'short'}).formatToParts(now).map(x=>[x.type,x.value]));const h=+p.hour,m=+p.minute;document.getElementById('h-'+k).setAttribute('transform',`rotate(${(h%12)*30+m/2} 40 40)`);document.getElementById('m-'+k).setAttribute('transform',`rotate(${m*6} 40 40)`);const open=h>=9&&h<18&&p.weekday!=='Sat'&&p.weekday!=='Sun';document.getElementById('t-'+k).textContent=`${p.weekday} ${p.hour}:${p.minute} · ${open?'business hours':'after hours'}`}};
+tick();setInterval(tick,30000);
+
+/* regions */
+const tabs=document.getElementById('tabs'),reg=document.getElementById('region');
+tabs.innerHTML=keys.map(k=>`<button role="tab" id="tab-${k}" data-k="${k}">${R[k].name}</button>`).join('');
+const show=k=>{if(!R[k])k='india';const r=R[k];
+ for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.k===k);
+ reg.innerHTML=`<div><h3 style="font-size:28px">${esc(r.name)}</h3><p>${esc(r.intro)}</p><div class="facts">${r.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div></div><div class="svc">${r.svc.map(s=>`<article><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></article>`).join('')}</div>`;};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.k);try{history.replaceState(null,'','#'+b.dataset.k)}catch(_){}});
+tabs.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=keys.indexOf(tabs.querySelector('[aria-selected=true]').dataset.k);const n=keys[(i+(e.key==='ArrowRight'?1:keys.length-1))%keys.length];show(n);document.getElementById('tab-'+n).focus()});
+const route=()=>{const h=location.hash.slice(1);if(R[h]){show(h);document.getElementById('regions').scrollIntoView()}};
+show(keys.includes(location.hash.slice(1))?location.hash.slice(1):'india');
+addEventListener('hashchange',route);if(R[location.hash.slice(1)])route();
+
+/* core */
+const core=[['Bookkeeping','Monthly bank reconciliations, receivables and payables, kept in cloud software you can see.'],['Management accounts','Monthly profit and loss, cash flow and balance sheet with a short commentary.'],['Tax planning','Year-round planning to use allowances, reliefs and treaty benefits before deadlines, not after.'],['Budgeting and forecasting','Cash flow forecasts and budgets to plan hiring, expansion or a move into a new country.'],['Multi-currency reporting','Consolidated figures across INR, GBP, AED, AUD, USD and CAD so you see the group in one view.'],['Outsourced finance team','A virtual finance function for growing businesses that are not ready for an in-house team.']];
+document.getElementById('core').innerHTML=core.map(c=>`<article><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join('');
+
+/* deadlines: [label, month(1-12), day] */
+const dl=[['UK','Self Assessment, 31 Jan',1,31],['India','Individual ITR, 31 Jul',7,31],['Australia','Individual return, 31 Oct',10,31],['USA','Form 1040, 15 Apr',4,15],['Canada','T1 personal return, 30 Apr',4,30],['UAE','Corporate Tax: 9 months after year end (30 Sep for a Dec year end)',9,30]];
+document.getElementById('dl').innerHTML=dl.map(d=>{const pos=((d[2]-1)+d[3]/31)/12*100;return `<div class="row"><b>${d[0]}</b><div class="bar"><i class="${pos>55?'r':''}" style="left:calc(${pos.toFixed(1)}% - 3px)" data-t="${d[1]}"></i></div></div>`}).join('');
+
+/* faqs */
+const faqs=[['Can one firm really handle tax in four countries?','Yes. We keep specialists for each country and one manager who coordinates your affairs, so filings in each place stay consistent with each other.'],['I am an NRI living in Dubai with rental income in India. What do I file?','Usually an Indian return for the Indian income, while the UAE has no personal income tax. We check your residency status each year and apply any treaty relief.'],['Do I need to register for VAT or GST?','It depends on your turnover and what you sell in each country. We check the thresholds for you and register you when needed.'],['Which accounting software do you use?','We work with Xero, QuickBooks, Zoho Books, Tally and MYOB, and can move you to one that suits all your entities.']];
+document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* disclaimer */
+const gate=document.getElementById('gate');try{if(sessionStorage.getItem('kba-ok'))gate.classList.add('off')}catch(_){}
+document.getElementById('agree').addEventListener('click',()=>{gate.classList.add('off');try{sessionStorage.setItem('kba-ok','1')}catch(_){}});
+if(!gate.classList.contains('off'))document.getElementById('agree').focus();
+/* form */
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
+ const g=i=>document.getElementById(i).value.trim();
+ const txt=`Enquiry from website\nName: ${g('name')}\nCompany: ${g('org')}\nEmail: ${g('email')}\nPhone: ${g('phone')}\nCountry: ${g('country')}\nService: ${g('service')}\n\n${g('msg')}`;
+ const url='https://wa.me/919815626653?text='+encodeURIComponent(txt);
+ document.getElementById('wa').href=url;document.getElementById('sent').style.display='block';
+ try{const w=window.open(url,'_blank','noopener');}catch(_){}
+ f.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
